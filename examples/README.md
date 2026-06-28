@@ -58,3 +58,41 @@ the CLI without making this repo a web framework.
 cargo run --example remilia-read-api
 curl http://127.0.0.1:8787/collections/milady
 ```
+
+## Verified Registry
+
+A canonical, owner-curated allowlist of verified contract addresses. This is
+the registry pattern: a small, public, mostly-read dataset whose value is that
+anyone can re-run a query and verify the answer against chain.
+
+Create a Circle-backed database and seed it with the example allowlist:
+
+```sh
+octra-sqlite new registry < examples/verified-registry.sql
+```
+
+Ask whether an address is on the active allowlist:
+
+```sh
+octra-sqlite registry "select status from contract where lower(address) = lower('0x0000000000000000000000000000000000000a11');"
+```
+
+List the active entries for one chain:
+
+```sh
+octra-sqlite registry "select address, label, category from contract where chain = 'Ethereum' and status = 'active' order by label;"
+```
+
+Verify the live database against chain:
+
+```sh
+octra-sqlite verify registry
+```
+
+[`verified-registry-api/`](./verified-registry-api/) wraps the same data in a
+tiny read-only HTTP API:
+
+```sh
+cargo run --example verified-registry-api
+curl http://127.0.0.1:8788/contracts/0x0000000000000000000000000000000000000a11
+```

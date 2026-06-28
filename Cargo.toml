@@ -16,6 +16,10 @@ path = "src/main.rs"
 name = "remilia-read-api"
 path = "examples/remilia-read-api/main.rs"
 
+[[example]]
+name = "verified-registry-api"
+path = "examples/verified-registry-api/main.rs"
+
 [dependencies]
 anyhow = "1"
 base64 = "0.22"
